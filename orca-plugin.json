@@ -1,0 +1,236 @@
+{
+  "manifestVersion": 2,
+  "id": "web-design-dc",
+  "name": "OrDesign",
+  "version": "1.0.3",
+  "description": "Edit DC and HTML artboards, save design overrides and review selected elements with a workspace Chat.",
+  "icon": "branding/ordesign/icon.png",
+  "screenshots": [
+    {
+      "path": "branding/screenshots/artboard-editing.png",
+      "alt": "更名前的界面截图，展示文本选区、浮动工具栏和设计列表",
+      "theme": "dark"
+    },
+    {
+      "path": "branding/screenshots/canvas-comments.png",
+      "alt": "画布上带编号的批注图钉，以及右侧的批注列表和批量选择",
+      "theme": "dark"
+    },
+    {
+      "path": "branding/screenshots/comments-and-new-design.png",
+      "alt": "更名前的界面截图，展示多画板批注、新建设计、DC 模板和 ZIP 导入入口",
+      "theme": "dark"
+    }
+  ],
+  "engines": {
+    "orca": ">=1.4.318"
+  },
+  "execution": "trusted-worker",
+  "pluginApi": 1,
+  "main": "worker/index.mjs",
+  "capabilities": [
+    {
+      "kind": "workspace:read"
+    },
+    {
+      "kind": "workspace:write"
+    },
+    {
+      "kind": "agent:read"
+    },
+    {
+      "kind": "agent:launch"
+    },
+    {
+      "kind": "terminal:send"
+    },
+    {
+      "kind": "storage:own"
+    },
+    {
+      "kind": "notifications:show"
+    },
+    {
+      "kind": "settings:own"
+    }
+  ],
+  "contributes": {
+    "customEditors": [
+      {
+        "id": "canvas",
+        "title": "OrDesign",
+        "extensions": [
+          ".design.json"
+        ],
+        "entry": "workspace.html",
+        "icon": "branding/ordesign/icon.png",
+        "frame": "isolated",
+        "priority": "default"
+      }
+    ],
+    "commands": [
+      {
+        "id": "web-design-dc.openPanel",
+        "title": "OrDesign: Open panel",
+        "when": "workspace"
+      },
+      {
+        "id": "web-design-dc.openCanvas",
+        "title": "OrDesign: Open canvas",
+        "when": "workspace"
+      },
+      {
+        "id": "web-design-dc.newDesign",
+        "title": "OrDesign: New design…",
+        "when": "workspace"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "web-design-dc.openCanvas",
+        "key": "Mod+Alt+G",
+        "when": "workspace"
+      }
+    ],
+    "statusBarItems": [
+      {
+        "id": "design",
+        "text": "OrDesign",
+        "icon": "layers",
+        "tooltip": "Open OrDesign",
+        "command": "web-design-dc.openPanel"
+      }
+    ],
+    "events": [
+      {
+        "on": "workspace.changed"
+      },
+      {
+        "on": "agent.status.changed"
+      },
+      {
+        "on": "workspace.removed"
+      },
+      {
+        "on": "workspace.created"
+      }
+    ],
+    "panels": [
+      {
+        "id": "home",
+        "title": "OrDesign",
+        "icon": {
+          "path": "M 13.5 5 H 9 A 4 4 0 0 0 5 9 V 15 A 4 4 0 0 0 9 19 H 15 A 4 4 0 0 0 19 15 V 10 M 17 3 H 21 V 7 H 17 Z",
+          "mode": "stroke"
+        },
+        "entry": "home.html",
+        "ui": "html"
+      }
+    ],
+    "settings": [
+      {
+        "key": "defaultAgent",
+        "title": "默认 Agent",
+        "description": "没有正在运行的 Agent 时，由所选 Agent 新建设计。选择「每次询问」可在新建时指定。",
+        "type": "string",
+        "default": "claude",
+        "enum": [
+          "claude",
+          "codex",
+          "ask"
+        ],
+        "enumLabels": [
+          "Claude",
+          "Codex",
+          "每次询问"
+        ]
+      },
+      {
+        "key": "startKind",
+        "title": "默认精度",
+        "description": "线框图用于快速调整布局和流程，高保真设计使用实际字体、配色和文案。也可以交给 Agent 决定。",
+        "type": "string",
+        "default": "prototype",
+        "enum": [
+          "wireframe",
+          "prototype",
+          "other"
+        ],
+        "enumLabels": [
+          "线框图",
+          "高保真",
+          "由 Agent 决定"
+        ]
+      },
+      {
+        "key": "openCanvasOnCreate",
+        "title": "创建后打开画布",
+        "description": "侧栏新建设计的画板骨架就绪后，自动打开本次设计的画布。",
+        "type": "boolean",
+        "default": true
+      },
+      {
+        "key": "designsList",
+        "title": "设计列表",
+        "description": "选择侧栏中设计的显示方式。",
+        "type": "string",
+        "default": "list",
+        "enum": [
+          "grid",
+          "list"
+        ],
+        "enumLabels": [
+          "网格",
+          "紧凑列表"
+        ]
+      },
+      {
+        "key": "showOtherWorkspaces",
+        "title": "显示其他工作区",
+        "description": "在当前工作区的设计下方列出其他工作区的设计。",
+        "type": "boolean",
+        "default": true
+      },
+      {
+        "key": "pinColor",
+        "title": "待发送批注的标记颜色",
+        "description": "选择画布上的图钉颜色。每种颜色都能让批注编号清晰可读。",
+        "type": "string",
+        "default": "terracotta",
+        "enum": [
+          "terracotta",
+          "magenta",
+          "violet",
+          "teal"
+        ],
+        "enumLabels": [
+          "赤陶",
+          "洋红",
+          "紫罗兰",
+          "青绿"
+        ]
+      },
+      {
+        "key": "showRequestBeforeSending",
+        "title": "发送前显示请求",
+        "description": "发送给 Agent 前预览请求并确认接收方。关闭后直接发送给制稿的 Agent 或唯一运行中的 Agent。原生聊天仍需确认。",
+        "type": "boolean",
+        "default": true
+      },
+      {
+        "key": "notifyWhenFinished",
+        "title": "设计或修改完成时通知",
+        "description": "Agent 完成设计或修改后，发送桌面通知提醒你查看。",
+        "type": "boolean",
+        "default": true
+      },
+      {
+        "key": "notifyWhenNeedsAnswer",
+        "title": "需要回复时通知",
+        "description": "Agent 等待你回复时发送桌面通知。",
+        "type": "boolean",
+        "default": true
+      }
+    ]
+  }
+}
