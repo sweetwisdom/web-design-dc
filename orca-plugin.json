@@ -2,7 +2,7 @@
   "manifestVersion": 2,
   "id": "web-design-dc",
   "name": "OrDesign",
-  "version": "1.0.6",
+  "version": "1.0.7",
   "description": "Edit DC and HTML artboards, save design overrides and review selected elements with a workspace Chat.",
   "icon": "branding/ordesign/icon.png",
   "screenshots": [
