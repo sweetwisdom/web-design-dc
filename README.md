@@ -19,6 +19,8 @@ orca plugin install "<包含 orca-plugin.json 的目录>"
 - **安装到当前项目**写入面板所选工作区的 `.agents/skills/ordesign`。适用于只在这个项目使用，或把 Skill 随项目一起提交。
 - **安装到全局**写入 `~/.agents/skills/ordesign`，供本机的 Orca 工作区使用。
 
+每次打开设置时，面板会分别检查项目和全局的 Skill 文件，显示「已安装」或可用的安装、更新、修复操作。
+
 安装成功后新开一个 Orca Agent 对话，直接说「帮我设计一个登录页」或「继续修改现有登录页，给密码框加显示按钮」。Agent 会在当前工作区打开 OrDesign 编辑器，按需初始化设计目录。运行设计 CLI 需要 Node.js 22 或更新版本。
 
 需要独立安装时，也可以在解压后的插件目录通过 PowerShell 或 Git Bash 执行：
