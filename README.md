@@ -10,7 +10,33 @@ Orca 桌面版的多画板设计插件，支持 DC / HTML 画板、文字与属�
 orca plugin install "<包含 orca-plugin.json 的目录>"
 ```
 
-按 Orca 提示完成授权，在命令面板运行 **OrDesign: Open panel** 开始使用。无需安装开发依赖。
+按 Orca 提示完成授权。也可以在命令面板运行 **OrDesign: Open panel** 管理设计。
+
+## 从 Agent 对话开始设计
+
+打开 OrDesign 侧栏，点击顶部「设置」，在「OrDesign Skill」中选择安装范围。
+
+- **安装到当前项目**写入面板所选工作区的 `.agents/skills/ordesign`。适用于只在这个项目使用，或把 Skill 随项目一起提交。
+- **安装到全局**写入 `~/.agents/skills/ordesign`，供本机的 Orca 工作区使用。
+
+安装成功后新开一个 Orca Agent 对话，直接说「帮我设计一个登录页」或「继续修改现有登录页，给密码框加显示按钮」。Agent 会在当前工作区打开 OrDesign 编辑器，按需初始化设计目录。运行设计 CLI 需要 Node.js 22 或更新版本。
+
+需要独立安装时，也可以在解压后的插件目录通过 PowerShell 或 Git Bash 执行：
+
+```text
+node skills/ordesign/install.mjs
+```
+
+Agent 使用专属 Skill 目录时，可指定安装位置。例如 Claude Code 使用 `node skills/ordesign/install.mjs --skills-dir "$HOME/.claude/skills"`。
+
+从终端手动启动也可以。请在 Orca 工作区内运行，最后一个参数可填已有设计的 slug。
+
+```powershell
+node "$HOME/.agents/skills/ordesign/start.mjs"
+node "$HOME/.agents/skills/ordesign/start.mjs" login
+```
+
+升级插件后，可以在设置中再次点击对应范围的按钮更新 Skill。启动器按 Orca 返回的已启用插件版本定位 CLI，刷新工作区的托管工具文件。旧 `fishbone-design/` 和 `orcanvas/` 画布可原位打开。若安装了多个启用的 OrDesign 副本，可设置 `ORDESIGN_PLUGIN_KEY`（例如 `local.web-design-dc`）。自定义安装路径可用 `ORDESIGN_CLI` 指定新版插件内 `assets/dc.mjs` 的绝对路径。
 
 ## 截图
 
