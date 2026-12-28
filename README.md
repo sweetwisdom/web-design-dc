@@ -14,7 +14,11 @@ orca plugin install "<包含 orca-plugin.json 的目录>"
 
 ## 打开和验证设计
 
-从侧栏选择设计，或在文件树中打开 `design/<slug>/canvas.design.json`。每个设计有独立的标签页，画板清单仍保存在同目录的 `design.json`。已有工程可以继续使用原来的父目录入口。首次从侧栏打开旧设计时，插件会按需补齐子目录入口。
+默认从侧栏单击设计会复用工作区的公共画布标签页。Orca 顶部保留公共入口路径（通常为 `design/canvas.design.json`），画布内显示当前设计名称。侧栏发起的 Agent 新建预览也遵循此设置。
+
+要并排查看两个设计，按住 Ctrl（macOS 使用 Cmd）单击另一个设计，或右键选择「在新标签页打开」。要始终独立打开，请在「设置 → 外观与工作区 → 设计打开方式」选择「独立标签页」。
+
+从文件树直接打开 `design/<slug>/canvas.design.json` 或显式运行 `start.mjs <slug>` 会进入该设计的独立标签页。旧版父目录入口仍可用，画板清单仍保存在设计目录的 `design.json` 中。
 
 在工作区根目录用以下命令查看设计、仅输出截图路径或执行交互步骤。将 `login` 和 `home` 换成实际的设计和画板 ID。步骤文件的写法见 `design/.canvas/GUIDE.md`。
 
@@ -25,6 +29,20 @@ node design/.canvas/dc.mjs interact login --board home --steps "@steps.json"
 ```
 
 批量截图默认显示摘要、警告原因和报告路径。加 `--verbose` 可查看完整测量数据。交互验证使用本机 Edge，返回上一画板时会重新加载保存的内容。
+
+## 体验 Studio 设计工作台
+
+在侧栏点「新建 → 从 DC 模板新建」。插件会在本地创建 `design/studio/`，重名时依次使用 `studio-2`、`studio-3`。无需连接 Agent，已有设计保持原样。
+
+在播放模式下，从「概览」进入「项目管理」，试试切换网格和列表、搜索、筛选、收藏项目。打开项目后，在任务看板里调整任务状态、负责人或优先级，观察进度变化。回到画布后，在「参数」面板调整品牌色、卡片圆角、间距、侧栏宽度、默认主题和行高密度。
+
+示例中的项目和任务只在本次预览中联动，重新加载或切换设计会重置演示数据。保存的设计参数和编辑器改稿仍会写入工程。
+
+示例自带交互检查。以下命令在工作区根目录运行，副本名称不同请同步替换两处 `studio`。
+
+```powershell
+node design/.canvas/dc.mjs interact studio --board overview --steps "@design/studio/interactions.json"
+```
 
 ## 从 Agent 对话开始设计
 

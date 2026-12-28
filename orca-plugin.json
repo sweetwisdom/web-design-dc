@@ -2,7 +2,7 @@
   "manifestVersion": 2,
   "id": "web-design-dc",
   "name": "OrDesign",
-  "version": "1.0.8",
+  "version": "1.0.9",
   "description": "Edit DC and HTML artboards, save design overrides and review selected elements with a workspace Chat.",
   "icon": "branding/ordesign/icon.png",
   "screenshots": [
@@ -182,6 +182,21 @@
         "enumLabels": [
           "网格",
           "紧凑列表"
+        ]
+      },
+      {
+        "key": "designOpenMode",
+        "title": "设计打开方式",
+        "description": "选择从侧栏打开设计时，是复用画布标签页，还是使用设计自己的标签页。",
+        "type": "string",
+        "default": "reuse",
+        "enum": [
+          "reuse",
+          "independent"
+        ],
+        "enumLabels": [
+          "复用标签页",
+          "独立标签页"
         ]
       },
       {
