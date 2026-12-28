@@ -12,6 +12,20 @@ orca plugin install "<包含 orca-plugin.json 的目录>"
 
 按 Orca 提示完成授权。也可以在命令面板运行 **OrDesign: Open panel** 管理设计。
 
+## 打开和验证设计
+
+从侧栏选择设计，或在文件树中打开 `design/<slug>/canvas.design.json`。每个设计有独立的标签页，画板清单仍保存在同目录的 `design.json`。已有工程可以继续使用原来的父目录入口。首次从侧栏打开旧设计时，插件会按需补齐子目录入口。
+
+在工作区根目录用以下命令查看设计、仅输出截图路径或执行交互步骤。将 `login` 和 `home` 换成实际的设计和画板 ID。步骤文件的写法见 `design/.canvas/GUIDE.md`。
+
+```powershell
+node design/.canvas/dc.mjs list
+node design/.canvas/dc.mjs screenshots login --all --paths-only
+node design/.canvas/dc.mjs interact login --board home --steps "@steps.json"
+```
+
+批量截图默认显示摘要、警告原因和报告路径。加 `--verbose` 可查看完整测量数据。交互验证使用本机 Edge，返回上一画板时会重新加载保存的内容。
+
 ## 从 Agent 对话开始设计
 
 打开 OrDesign 侧栏，点击顶部「设置」，在「OrDesign Skill」中选择安装范围。

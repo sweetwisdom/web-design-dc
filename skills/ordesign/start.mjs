@@ -44,8 +44,11 @@ function contains(root, target) {
 }
 
 export function start(args, { cwd = process.cwd(), env = process.env, run = runJSON } = {}) {
-  if (args.length > 1 || args[0]?.startsWith("-")) {
-    throw Error("Usage: node start.mjs [existing-design-slug]");
+  const all = args.includes("--all");
+  const [slug, ...extra] = args.filter(arg => arg !== "--all");
+  if (extra.length || args.length !== Number(all) + Number(slug !== undefined) ||
+      (slug !== undefined && !/^[a-z0-9][a-z0-9-]{0,62}$/.test(slug))) {
+    throw Error("Usage: node start.mjs [existing-design-slug] [--all]");
   }
   const command = env.ORCA_CLI_COMMAND || (env.ORCA_DEV_REPO_ROOT ? "orca-dev" :
     process.platform === "linux" && !env.ORCA_TERMINAL_HANDLE ? "orca-ide" : "orca");
@@ -71,7 +74,7 @@ export function start(args, { cwd = process.cwd(), env = process.env, run = runJ
   let initialized;
   try {
     initialized = run(process.execPath, [cli, "init", "--workspace", workspace,
-      ...(args.length ? ["--design", args[0]] : [])], workspace);
+      ...(slug ? ["--design", slug] : [])], workspace);
   } catch (error) {
     if (error.message === "Unknown command init") {
       throw Error("Update the OrDesign plugin to a build with dc.mjs init and rerun this command.");
@@ -87,7 +90,12 @@ export function start(args, { cwd = process.cwd(), env = process.env, run = runJ
     editor.pluginKey !== plugin.pluginKey || realpathSync(editor.filePath) !== canvas) {
     throw Error("Orca did not confirm that it opened this canvas in the OrDesign editor.");
   }
-  return { ...initialized, workspace, editor: editor.title };
+  const { designs, ...paths } = initialized;
+  return {
+    ...paths, workspace, editor: editor.title, designCount: designs.length,
+    target: slug ? designs.find(item => item.slug === slug) ?? { slug } : designs.length === 1 ? designs[0] : null,
+    ...(all ? { designs } : {}),
+  };
 }
 
 if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
