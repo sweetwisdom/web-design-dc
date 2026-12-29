@@ -1,6 +1,6 @@
 # OrDesign
 
-Orca 桌面版的多画板设计插件，支持 DC / HTML 画板、文字与属性编辑、批注协作，以及 PNG、PDF、离线 HTML 和项目 ZIP 导出。
+Orca 桌面版的多画板设计插件，支持 DC / HTML 画板、文字与属性编辑、批注协作，以及 PNG、SVG、PDF、离线 HTML 和项目 ZIP 导出。
 
 ## 安装
 
@@ -19,6 +19,8 @@ orca plugin install "<包含 orca-plugin.json 的目录>"
 要并排查看两个设计，按住 Ctrl（macOS 使用 Cmd）单击另一个设计，或右键选择「在新标签页打开」。要始终独立打开，请在「设置 → 外观与工作区 → 设计打开方式」选择「独立标签页」。
 
 从文件树直接打开 `design/<slug>/canvas.design.json` 或显式运行 `start.mjs <slug>` 会进入该设计的独立标签页。旧版父目录入口仍可用，画板清单仍保存在设计目录的 `design.json` 中。
+
+点击画板标题后可打开「更多」，也可以直接右键点击画板。「复制为新画布」会将当前画板建成独立设计并打开。普通复制和粘贴用于同一设计内的画板。「复制为」提供 PNG、SVG 和 HTML，导出面板可将单张画板保存为 SVG，或将多张 SVG 打包为 ZIP。
 
 在工作区根目录用以下命令查看设计、仅输出截图路径或执行交互步骤。将 `login` 和 `home` 换成实际的设计和画板 ID。步骤文件的写法见 `design/.canvas/GUIDE.md`。
 

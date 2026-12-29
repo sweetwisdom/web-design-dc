@@ -3,9 +3,9 @@
   <head>
     <meta charset="utf-8" />
     <title>OrDesign</title>
-    <script type="module" crossorigin src="./assets/workspace-BnAxFv7M.js"></script>
+    <script type="module" crossorigin src="./assets/workspace-Dnmr0qP-.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/prompts-BNwCAFY_.css">
-    <link rel="stylesheet" crossorigin href="./assets/workspace-SOa6q7sn.css">
+    <link rel="stylesheet" crossorigin href="./assets/workspace-BcyOpajG.css">
   </head>
   <body data-view="preview">
     <header>
@@ -152,8 +152,18 @@
     <div id="command-menu" hidden>
       <button id="first">移到首位</button><button id="last">移到末位</button>
     </div>
+    <div id="artboard-menu" role="menu" aria-label="画板操作" hidden></div>
+    <dialog id="artboard-name" aria-labelledby="artboard-name-heading">
+      <form method="dialog">
+        <h2 id="artboard-name-heading">重命名画板</h2>
+        <input id="artboard-title" aria-label="画板名称" maxlength="120" required>
+        <button value="cancel" formnovalidate>取消</button>
+        <button value="save">保存</button>
+      </form>
+    </dialog>
     <main id="stage" data-mode="select">
       <div id="world"></div>
+      <button id="stop-artboard-play" hidden>退出播放</button>
     </main>
     <p role="status" hidden></p>
     <aside id="reviewView" hidden aria-label="设计审阅">
