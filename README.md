@@ -53,6 +53,8 @@ node design/.canvas/dc.mjs interact studio --board overview --steps "@design/stu
 
 每次打开设置时，面板会分别检查项目和全局的 Skill 文件，显示「已安装」或可用的安装、更新、修复操作。
 
+更新已有项目时，在「批注 → 设计工具」刷新工作区工具，并在设置中更新已安装的 OrDesign Skill。新建、批注和调参请求会直接提醒 Agent 用 Write/Edit 写文件，Codex 使用 apply_patch。常规任务只读简版 Skill，按需查阅 GUIDE.md 的相关章节。
+
 安装成功后新开一个 Orca Agent 对话，直接说「帮我设计一个登录页」或「继续修改现有登录页，给密码框加显示按钮」。Agent 会在当前工作区打开 OrDesign 编辑器，按需初始化设计目录。运行设计 CLI 需要 Node.js 22 或更新版本。
 
 需要独立安装时，也可以在解压后的插件目录通过 PowerShell 或 Git Bash 执行：
